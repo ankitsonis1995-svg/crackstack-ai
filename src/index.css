@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Fills unpainted pixels when window opacity is ~100% (Electron transparent frame). */
+html.copilot-solid,
+html.copilot-solid body,
+html.copilot-solid #root {
+  background-color: #0c0d10;
+}
+
+/* Electron draggable chrome */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/*
+ * App-wide: never use the hand/pointer cursor. Tailwind’s `.cursor-pointer` and
+ * browser defaults on links/buttons otherwise win depending on build order.
+ */
+html *,
+html *::before,
+html *::after {
+  cursor: default !important;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="month"],
+input[type="week"],
+input:not([type]),
+textarea,
+[contenteditable="true"] {
+  cursor: default !important;
+}
+
+:where(button, input, select, textarea, fieldset):disabled,
+[disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
